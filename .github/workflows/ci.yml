@@ -36,3 +36,11 @@ jobs:
           name: pit-mutation-report
           path: target/pit-reports/
           if-no-files-found: warn
+
+      - name: Upload JaCoCo CSV
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco-baseline
+          path: target/site/jacoco/jacoco.csv
+          if-no-files-found: warn
