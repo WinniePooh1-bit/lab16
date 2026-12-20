@@ -1,0 +1,23 @@
+GitHub Actions run: 50645846189
+Command executed by CI: mvn -B verify (Surefire test phase)
+
+[ERROR] Tests run: 19, Failures: 4, Errors: 0, Skipped: 0
+
+[ERROR] TicketPricingTest.weekendAddsTwentyPercent
+expected: <12000> but was: <10500>
+
+[ERROR] TicketPricingTest.weekendAndGroupDiscountAreAppliedInOrder
+expected: <10200> but was: <8925>
+
+[ERROR] TicketPricingTest.basePriceMatchesAgeBoundaries[3]
+expected: <5000> but was: <0>
+
+[ERROR] TicketPricingTest.basePriceMatchesAgeBoundaries[7]
+expected: <4000> but was: <10000>
+
+Unique implementation defects: 3
+1) age <= 6 instead of age <= 5.
+2) age > 65 instead of age >= 65.
+3) price / 20 instead of price / 5 for the weekend surcharge.
+
+Note: This is the captured GitHub Actions log excerpt, not a local `mvn -B test` terminal recording.
