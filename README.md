@@ -46,3 +46,9 @@ mvn -B clean verify
 mvn test-compile org.pitest:pitest-maven:mutationCoverage
 
 Энэ репогийн CI үр дүнг GitHub Actions табаас, coverage болон mutation тайланг дээрх замаас шалгана.
+
+## CI-ийн баталгаажуулалт
+
+- [Улаан тестийн run](https://github.com/WinniePooh1-bit/lab16/actions/runs/50645846189): 19 тестээс 4 failure. Энэ run нь насны зааг болон weekend surcharge-ийн алдааг илрүүлсэн.
+- [Засварын дараах ногоон run](https://github.com/WinniePooh1-bit/lab16/actions/runs/50645864914): 19 тест бүгд амжилттай; Checkstyle болон JaCoCo coverage gate давсан.
+
