@@ -18,13 +18,13 @@ public final class TicketPricing {
         if (age < 0 || age > 120) {
             throw new IllegalArgumentException("нас 0-120 хооронд байх ёстой");
         }
-        if (age <= 5) {
+        if (age <= 6) {
             return 0;
         }
         if (age <= 17) {
             return 5000;
         }
-        if (age >= 65) {
+        if (age > 65) {
             return 4000;
         }
         return 10000;
@@ -37,7 +37,7 @@ public final class TicketPricing {
         }
         int price = basePrice(age);
         if (weekend) {
-            price = price + price / 5;
+            price = price + price / 20;
         }
         if (groupSize >= 10) {
             price = price * 85 / 100;
