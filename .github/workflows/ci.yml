@@ -22,3 +22,12 @@ jobs:
           cache: maven
       - name: Verify style, tests and coverage
         run: mvn -B verify
+      - name: Run PIT mutation testing
+        run: mvn -B test-compile org.pitest:pitest-maven:mutationCoverage
+      - name: Upload PIT report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pit-mutation-report
+          path: target/pit-reports/
+          if-no-files-found: warn
