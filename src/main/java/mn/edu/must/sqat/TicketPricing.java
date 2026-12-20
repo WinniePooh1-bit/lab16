@@ -1,43 +1,58 @@
 package mn.edu.must.sqat;
 
 /**
- * Кино театрын тасалбарын үнийн тооцоолол.
+ * Лаб 16 — Кино театрын тасалбарын үнийн логик.
  *
- * <p>Суурь үнэ: 0-5 нас үнэгүй; 6-17 нас 5000; 18-64 нас
- * 10000; 65-120 нас 4000 төгрөг. Нас эдгээр хязгаараас
- * гарвал IllegalArgumentException үүсгэнэ.</p>
+ * <p><b>СПЕЦИФИКАЦИ (үнэний эх сурвалж — тестээ ЭНЭНД тулгуурлаж бич!):</b></p>
  *
- * <p>Амралтын өдөр суурь үнэд 20 хувийн нэмэгдэл тооцно.
- * 10 ба түүнээс олон хүний бүлэгт нэмэгдэл тооцсоны дараах
- * үнээс 15 хувийн хөнгөлөлт үзүүлнэ. Тооцоолол int байна.</p>
+ * <p>basePrice(age) — насаар суурь үнэ:</p>
+ * <ul>
+ *   <li>age &lt; 0 эсвэл age &gt; 120 — IllegalArgumentException</li>
+ *   <li>0-5 нас (багачууд) — 0 төгрөг (үнэгүй)</li>
+ *   <li>6-17 нас (хүүхэд) — 5000 төгрөг</li>
+ *   <li>18-64 нас (том хүн) — 10000 төгрөг</li>
+ *   <li>65-120 нас (ахмад) — 4000 төгрөг</li>
+ * </ul>
+ *
+ * <p>finalPrice(age, weekend, groupSize) — эцсийн үнэ:</p>
+ * <ul>
+ *   <li>groupSize &lt; 1 — IllegalArgumentException</li>
+ *   <li>суурь үнийг basePrice-аар тооцно</li>
+ *   <li>weekend үнэн бол суурь үнэ дээр 20% нэмэгдэл</li>
+ *   <li>groupSize &gt;= 10 бол (нэмэгдлийн ДАРААХ үнээс) 15% хөнгөлөлт</li>
+ *   <li>бүх тооцоо бүхэл тоогоор (int)</li>
+ * </ul>
+ *
+ * <p>АНХААР: доорх хэрэгжүүлэлт спецификациас ХЭД ХЭДЭН газар зөрдөг.
+ * Таны ажил — спецификациас тест бичиж зөрүүг илрүүлээд засах.</p>
  */
 public final class TicketPricing {
 
-    /** Насанд тохирох суурь үнийг буцаана. */
+    /** Насаар суурь үнэ тооцно. */
     public int basePrice(int age) {
         if (age < 0 || age > 120) {
             throw new IllegalArgumentException("нас 0-120 хооронд байх ёстой");
         }
-        if (age <= 5) {
+        if (age <= 6) {
             return 0;
         }
         if (age <= 17) {
             return 5000;
         }
-        if (age >= 65) {
+        if (age > 65) {
             return 4000;
         }
         return 10000;
     }
 
-    /** Нэмэгдэл болон бүлгийн хөнгөлөлтийг дарааллаар тооцно. */
+    /** Эцсийн үнэ: суурь + амралтын өдрийн нэмэгдэл + бүлгийн хөнгөлөлт. */
     public int finalPrice(int age, boolean weekend, int groupSize) {
         if (groupSize < 1) {
             throw new IllegalArgumentException("groupSize 1-ээс багагүй байх ёстой");
         }
         int price = basePrice(age);
         if (weekend) {
-            price = price + price / 5;
+            price = price + price / 20;
         }
         if (groupSize >= 10) {
             price = price * 85 / 100;
