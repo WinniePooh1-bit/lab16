@@ -58,7 +58,7 @@ EP техникээр нас болон бүлгийн хэмжээг утгын
 
 `results/` хавтсанд starter baseline-ийн 8 тестийн verify гаралт, JaCoCo CSV, PIT 74 хувийн анхны үр дүн, 19 тестийн улаан/ногоон CI лог, мөн PIT 100 хувийн өмнөх/дараах гаралтууд хадгалагдсан. `results/versions.txt` нь GitHub Actions runner дээрх Java 17.0.21.1 болон Maven 3.9.15 хувилбарын гаралт; энэ нь оюутны өөрийн компьютерийн гаралтыг орлохгүй.
 
-Branch protection болон direct-push rejection-ийг энэ холболтоор тохируулах/баталгаажуулах эрх олдоогүй. GitHub Settings → Rules → Rulesets дээр `main`-д PR required, required status check `build`, force push block, bypass list хоосон гэсэн дүрмийг гараар идэвхжүүлж, өөрийн Ubuntu/WSL орчинд direct push татгалзсан гаралтыг `results/direct-push-rejected.txt` болгон нэмэх шаардлагатай. Мөн `results/versions.txt`-д өөрийн `java -version` болон `mvn -version` гаралтыг хавсаргах шаардлагатай.
+`results/direct-push-rejected.txt` файлд энэ хязгаарлалтыг тэмдэглэсэн боловч энэ нь push татгалзсан бодит гаралт биш. Branch protection болон direct-push rejection-ийг энэ холболтоор тохируулах/баталгаажуулах эрх олдоогүй. GitHub Settings → Rules → Rulesets дээр `main`-д PR required, required status check `build`, force push block, bypass list хоосон гэсэн дүрмийг гараар идэвхжүүлж, өөрийн Ubuntu/WSL орчинд direct push татгалзсан бодит гаралтыг тухайн файлд хадгалах шаардлагатай. Мөн `results/versions.txt`-д өөрийн `java -version` болон `mvn -version` гаралтыг хавсаргах шаардлагатай.
 
 ## Ажиллуулах командууд
 
