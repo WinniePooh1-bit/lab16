@@ -1,0 +1,9 @@
+GitHub Actions starter baseline run: 50646493395
+Command: mvn -B test-compile org.pitest:pitest-maven:mutationCoverage
+
+>> Generated 31 mutations Killed 23 (74%)
+>> Mutations with no coverage 0. Test strength 74%
+>> Ran 75 tests (2.42 tests per mutation)
+[INFO] BUILD SUCCESS
+
+The starter's eight tests are green but leave eight generated mutants alive. This is the baseline before the EP/BVA tests were added.
