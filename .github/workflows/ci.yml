@@ -20,5 +20,19 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: maven
+      - name: Record Java and Maven versions
+        run: |
+          mkdir -p results
+          java -version 2>&1 | tee results/versions.txt
+          mvn -version 2>&1 | tee -a results/versions.txt
       - name: Verify style, tests and coverage
         run: mvn -B verify
+      - name: Run PIT mutation testing
+        run: mvn -B test-compile org.pitest:pitest-maven:mutationCoverage
+      - name: Upload PIT report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pit-mutation-report
+          path: target/pit-reports/
+          if-no-files-found: warn
