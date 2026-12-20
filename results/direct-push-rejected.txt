@@ -1,0 +1,10 @@
+NOT CAPTURED — this file is not evidence of a rejected push.
+
+Branch protection has not been enabled on main. The GitHub connector could not read the branch-protection endpoint (HTTP 403: Resource not accessible by integration), and it does not expose a branch-ruleset write action.
+
+Before submission, the student must:
+1. Open GitHub repository Settings -> Rules -> Rulesets.
+2. Create a ruleset targeting main.
+3. Require a pull request before merging (0 approvals for individual work).
+4. Require status check `build` and block force pushes; leave bypass list empty.
+5. From the student's Ubuntu/WSL terminal, attempt a direct push and save the actual rejected terminal output in this file.
