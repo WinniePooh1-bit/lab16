@@ -64,3 +64,9 @@
 - PIT mutation test: mvn test-compile org.pitest:pitest-maven:mutationCoverage
 - JaCoCo тайлан: target/site/jacoco/index.html
 - PIT тайлан: target/pit-reports/index.html
+
+## 6. CI-ийн улаан → ногоон нотолгоо
+
+- Улаан үе: [Actions run 50645846189](https://github.com/WinniePooh1-bit/lab16/actions/runs/50645846189) — 19 тестээс 4 нь унасан. Нас 6-ын үнэ 0 гарсан, weekend үнэ 10500 гарсан, weekend + бүлгийн нийлмэл үнэ 8925 гарсан; нас 65-ын зааг мөн буруу ангилагдсан.
+- Засвар: `age <= 5`, `age >= 65` болгож насны заагийг зассан. Амралтын өдрийн 20 хувийн нэмэгдлийг `price / 5`-аар тооцсон.
+- Ногоон үе: [Actions run 50645864914](https://github.com/WinniePooh1-bit/lab16/actions/runs/50645864914) — 19 тест, 0 failure, 0 error. Checkstyle, JaCoCo coverage gate болон `mvn -B verify` амжилттай дууссан.
