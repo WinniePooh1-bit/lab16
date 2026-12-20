@@ -1,0 +1,9 @@
+GitHub Actions run: 50646031322
+Command: mvn -B test-compile org.pitest:pitest-maven:mutationCoverage
+
+>> Generated 31 mutations Killed 31 (100%)
+>> Mutations with no coverage 0. Test strength 100%
+>> Ran 97 tests (3.13 tests per mutation)
+[INFO] BUILD SUCCESS
+
+No surviving mutants were reported. This was the first PIT measurement on the fixed EP/BVA test suite.
